@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>打开文章048群</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      background: #ffffff;
+      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+      border-radius: 16px;
+      padding: 20px 30px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.4rem;
+      color: #444;
+      margin-bottom: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    select {
+      background: #f9f9f9;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    button {
+      background: #007BFF;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+    }
+
+    button:hover {
+      background: #0056b3;
+      box-shadow: 0 6px 12px rgba(0, 86, 179, 0.5);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    li {
+      padding: 10px 15px;
+      border-bottom: 1px solid #eee;
+      transition: background 0.3s ease;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    li:hover {
+      background: #f9f9f9;
+    }
+
+    li a {
+      text-decoration: none;
+      color: #007BFF;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    li a:hover {
+      color: #0056b3;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Mở LINK WENZHANG</h1>
+
+    <!-- CHỌN DOMAIN MỚI -->
+    <select id="prefixSelector">
+      <option value="https://zu01-console.zlz-hk-admi8.click:8888" selected>Link 8888 (mặc định)</option>
+      <option value="https://zu01-console-back.zlz-hk-admi8.click:9999">Link 9999</option>
+    </select>
+
+    <!-- CHỌN NHÓM LINK -->
+    <select id="groupSelector">
+      <option value="">Vui lòng chọn 1 nhóm</option>
+    </select>
+
+    <!-- NÚT MỞ TẤT CẢ -->
+    <button id="openLinks">Mở Link</button>
+
+    <!-- DANH SÁCH LINK -->
+    <ul id="linkList"></ul>
+  </div>
+
+  <script>
+    const fileContent = `
+澳门◀六合日报▶
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20637
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20613
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20607
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20671
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20619
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20603
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20669
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20623
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20643
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/23044
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20690
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20698
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20622
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20700
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20681
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20670
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20695
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20677
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20605
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20617
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20611
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20616
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20694
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20628
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20699
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20604
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20676
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20654
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20666
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22801
+香港◀六合日报▶
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22813
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22815
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20701
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20610
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20621
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20620
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20609
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22816
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22812
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20612
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22804
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20661
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22811
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20646
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20608
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22803
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20674
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20663
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22802
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20632
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20653
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20665
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20639
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22814
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20606
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/23048
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20627
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20630
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20685
+快乐8◀六合日报▶
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/17572
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26628
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26650
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26611
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26619
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26689
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26694
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26664
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26627
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26606
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26671
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26685
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26687
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26692
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26672
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26688
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26614
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26618
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26622
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26624
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26629
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26634
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26638
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/5801
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26693
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26695
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26696
+澳门◀49.Pro▶
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22207
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22184
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22231
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22235
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22219
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22244
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22226
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/23289
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/23283
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22230
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22188
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/23294
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22209
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22225
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22213
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22228
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22241
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22234
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22236
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22240
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22223
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22227
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22238
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22204
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22220
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22210
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22185
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22229
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22195
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22197
+香港◀49.Pro▶
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22232
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22237
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22189
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22215
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22200
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22193
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22221
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/23306
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22217
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22216
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22212
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22214
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22187
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22198
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22203
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22194
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22201
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22190
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22224
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22208
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22186
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22196
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22199
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22205
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22239
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22218
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22206
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22202
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/23288
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/23291
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22222
+快乐8◀49.Pro▶
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26702
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26820
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26706
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26801
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26701
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26704
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26699
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26703
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26707
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26708
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26720
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26814
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26815
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26817
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26819
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26733
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26804
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26807
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26816
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26768
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26742
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26818
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26709
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26700
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26772
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26798
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26806
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26705
+
+澳门+香港+快乐8 图片玄机
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22207
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22184
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22237
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22232
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22189
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26628
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/17572
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26702
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26820
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20607
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20671
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20613
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22813
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22815
+Cờ 澳门+香港+快乐8
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26705
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22244
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20619
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22222
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20685
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26650
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22219
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26706
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/22200
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20654
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/26672
+https://zu01-console.zlz-hk-admi8.click:8888/global/article/edit/20701
+
+`;
+
+
+    // Parse content
+    const groups = {};
+    const lines = fileContent.split("\n");
+    let currentGroup = "";
+
+    lines.forEach(line => {
+      if (!line.startsWith("https")) {
+        currentGroup = line.trim();
+        groups[currentGroup] = [];
+      } else {
+        groups[currentGroup].push(line.trim());
+      }
+    });
+
+    // Load group list
+    const groupSelector = document.getElementById("groupSelector");
+    Object.keys(groups).forEach(group => {
+      const option = document.createElement("option");
+      option.value = group;
+      option.textContent = group;
+      groupSelector.appendChild(option);
+    });
+
+    // Display links
+    groupSelector.addEventListener("change", () => {
+    // Khi đổi prefix thì cập nhật lại danh sách link ngay lập tức
+document.getElementById("prefixSelector").addEventListener("change", () => {
+    groupSelector.dispatchEvent(new Event("change"));
+});
+
+      const selectedGroup = groupSelector.value;
+      const prefixSelector = document.getElementById("prefixSelector").value;
+      const linkList = document.getElementById("linkList");
+
+      linkList.innerHTML = "";
+
+      if (groups[selectedGroup]) {
+        groups[selectedGroup].forEach(link => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+
+          const modifiedLink = prefixSelector + link.slice(link.indexOf("/global"));
+
+          a.href = modifiedLink;
+          a.textContent = modifiedLink;
+          a.target = "_blank";
+
+          li.appendChild(a);
+          linkList.appendChild(li);
+        });
+      }
+    });
+
+    // Open all links
+    document.getElementById("openLinks").addEventListener("click", () => {
+      const selectedGroup = groupSelector.value;
+      const prefixSelector = document.getElementById("prefixSelector").value;
+
+      if (groups[selectedGroup]) {
+        groups[selectedGroup].forEach(link => {
+          const url = prefixSelector + link.slice(link.indexOf("/global"));
+          window.open(url, "_blank");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
